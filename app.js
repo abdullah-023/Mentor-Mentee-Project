@@ -18,18 +18,17 @@ mongoose.connect('mongodb+srv://abdullah25:Knowledge%3D7%25@cluster0.4koj3nu.mon
    .then(() => {
       console.log("Database connected successfully.");
    }).catch((err) => {
-      console.log(`could not connect to the database!\n`, err._messege);
+      console.log(`could not connect to the database!
+         `, err._messege);
    });
 
 
 // Importing  files from another folder
-const mentorRoute = require('./routes/mentor');
-const menteeRoute = require('./routes/mentee');
-const homeRoute = require('./routes/test')
+const mentorRoute = require('./routes/mentor')
+const menteeRoute = require('./routes/mentee')
 
-app.use('/mentor', mentorRoute);
-app.use('/mentee', menteeRoute);
-app.use('/', homeRoute);
+app.use('/mentor', mentorRoute)
+app.use('/mentee', menteeRoute)
 
 
 app.use("*", (req, res) => {

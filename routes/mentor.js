@@ -66,7 +66,7 @@ router.post('/login', (req, res) => {
                         name: mentorResult.name,
                     },
                     process.env.JWT_SECRET,
-                    { expiresIn: '30d' }
+                    { expiresIn: '1d' }
                 );
 
                 res.status(200).json({
@@ -87,8 +87,8 @@ router.post('/login', (req, res) => {
 
 router.post('/addNewMentee', checkAuth, async (req, res) => {
     const { user } = req;
-    if(!user) res.end(401);
-    
+    if (!user) res.end(401);
+
     const existingMentee = await mentee.findOne({ email: req.body.email });
     if (existingMentee) {
         return res.status(400).json({
@@ -162,12 +162,6 @@ router.get('/getAllMentors', async (req, res) => {
 
 // Get all mentees
 router.get('/getAllMentees', checkAuth, (req, res) => {
-
-    // const token = req.headers.authorization.split(" ")[1];
-    // const verify = jwt.verify(token,'nkjdkfj');
-
-    // const callingMentor = mentorId; //mentor.find({mentorId : verify.mentorId});
-    // console.log(callingMentor); 
 
     mentee.find({ mentorId: req.user.id }).select("mentorName name branch year email phone")
         .then(result => {

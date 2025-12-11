@@ -8,14 +8,14 @@ const bcryptjs = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const checkAuth = require('../middleware/checkAuth')
 
+let userId = "";
 
-router.post('/login', (req, res) => {
+router.post('/login', async(req, res) => {
     const { email, password } = req.body;
-
-    mentee.findOne({ email })
+    await mentee.findOne({ email })
         .then(menteeResult => {
             if (!menteeResult) {
-                console.log("User does not exist !!!")
+                console.log("User does not exist!")
                 return res.status(401).json({
                     msg: "User does not exist!!"
                 })
@@ -37,6 +37,7 @@ router.post('/login', (req, res) => {
                     process.env.JWt_SECRET,
                     { expiresIn: '1d' }
                 );
+                userId = menteeResult._id;
 
                 res.status(200).json({
                     name: menteeResult.name,
@@ -78,5 +79,23 @@ router.post('/askDoubt', checkAuth, async (req, res) => {
         })
 }
 );
+
+router.get('/getDoubts', async(req, res) =>{
+    if(userId === "") return res.status(401).json({"message":"login expired"});
+    await doubt.find({menteeId : userId}).select('doubt body createdAt')
+    .then(result => {
+        if(!result) return res.status(404).json({
+            'messege':"No doubts exist"
+        })
+
+        res.status(200).json({
+            data : result,
+        })
+    })        
+    .catch(error =>{
+        console.log(error);
+    });
+})
+
 
 module.exports = router;

@@ -19,6 +19,10 @@ const doubtSchema = new mongoose.Schema({
         required:true,
         length:300
     },
+    status:{
+        type:Boolean,
+        default:true,
+    },
     createdAt:{
         type:Date,
         default:Date.now()
