@@ -36,7 +36,6 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: inherit;
     margin-bottom: 10%;
     border: 1px solid var(--border-clr);
     border-radius: 12px;
@@ -92,7 +91,6 @@ body {
     padding: 10px max(33px, 10%) 0px 4%;
     font-size: 1.3em;
     line-height: 1.4em;
-    width: 100%;
     height: 2.8em;
     cursor: pointer;
 }
@@ -137,8 +135,37 @@ svg {
     }
 
     li {
-        margin-top: 8px;
+        margin: 10px auto;
     }
+}
+
+#doubt-element {
+    border: 1px solid var(--border-clr);
+    border-radius: 8px;
+    padding: .2rem;
+    display: grid;
+    grid-template-columns: 90% 10%;
+    column-gap: .4rem;    
+    
+
+    h4 {
+        margin-left: 1%;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        /* word-wrap: break-word; */
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    p {
+        margin: 1%;
+        word-wrap: break-word;
+
+    }
+}
+
+#doubt-date {
+    font-size: .9rem;
+    margin-top: 12%;
 }
 
 /*       <<< display mentor section >>>        */
@@ -182,14 +209,14 @@ dialog {
     border-radius: 8px;
     padding: 40px 20px;
 
-    #doubt-form{
+    #doubt-form {
         display: flex-box;
         padding-left: 10%;
         flex-direction: column;
         align-items: center;
     }
 
-    .msg-input{
+    .msg-input {
         margin-top: 4px;
         width: 90%;
         height: 4.1em;
@@ -205,7 +232,7 @@ dialog {
         padding: 0 7px 4px;
         height: max(2.8em, 4.2vw);
 
-        button{
+        button {
             background: transparent;
             border: 1px solid var(--border-clr);
             border-radius: 8px;

@@ -99,8 +99,6 @@ menteeLoginBtn.addEventListener('click', () => {
         })
             .then((response) => {
                 if (!response.ok) {
-                    console.log("No response.")
-
                     throw new Error("Login failed!");
                 }
                 menteeLoginDialog.close();
@@ -111,12 +109,21 @@ menteeLoginBtn.addEventListener('click', () => {
                 window.location.href = "../Mentee_Page/mentee.html";
             })
             .catch(error => {
-                console.log("some error");
-                alert("Login Failed!");
+                inputErrorMarker(menteeLoginDialog)
             })
     }
     else {
-        alert("All fields are required!");
+        inputErrorMarker(menteeLoginDialog)
     }
 });
+
+function inputErrorMarker(element) {
+    let errorField = document.createElement("p")
+    errorField.setAttribute("class", 'error-bar')
+    errorField.innerHTML = "Invalid Login Details!"
+    element.appendChild(errorField)
+    setTimeout(() => {
+        element.removeChild(errorField)
+    }, 4000)
+}
 
